@@ -1,0 +1,104 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.groupeisi.ms4.grpc";
+option java_outer_classname = "BanqueProto";
+
+package banque;
+
+
+service BanqueService {
+
+  rpc AddClient (AddClientRequest) returns (ClientResponse);
+  
+  rpc GetSolde (GetSoldeRequest) returns (SoldeResponse);
+  
+  rpc AddTransfer (AddTransferRequest) returns (TransferResponse);
+  
+  rpc AddPayment (AddPaymentRequest) returns (PaymentResponse);
+  
+  rpc GetTransactionHistory (GetHistoryRequest) returns (stream TransactionEvent);
+}
+
+message AddClientRequest {
+  int64 numero_tel = 1;
+  double solde = 2;
+  string nom = 3;
+  string prenom = 4;
+}
+
+message ClientResponse {
+  string status = 1;
+  string message = 2;
+  ClientInfo client = 3;
+}
+
+message ClientInfo {
+  int64 numero_tel = 1;
+  double solde = 2;
+  string nom = 3;
+  string prenom = 4;
+}
+
+message GetSoldeRequest {
+  int64 numero_tel = 1;
+}
+
+message SoldeResponse {
+  string status = 1;
+  string message = 2;
+  double solde = 3;
+  int64 numero_tel = 4;
+}
+
+message AddTransferRequest {
+  int64 numero_emetteur = 1;
+  int64 numero_destinataire = 2;
+  double montant = 3;
+  string description = 4;
+}
+
+message TransferResponse {
+  string status = 1;
+  string message = 2;
+  TransferInfo transfer = 3;
+}
+
+message TransferInfo {
+  int64 numero_emetteur = 1;
+  int64 numero_destinataire = 2;
+  double montant = 3;
+  string description = 4;
+  string date = 5;
+}
+
+message AddPaymentRequest {
+  int64 numero_tel = 1;
+  double montant = 2;
+  string description = 3;
+}
+
+message PaymentResponse {
+  string status = 1;
+  string message = 2;
+  PaymentInfo payment = 3;
+}
+
+message PaymentInfo {
+  int64 numero_tel = 1;
+  double montant = 2;
+  string description = 3;
+  string date = 4;
+}
+
+message GetHistoryRequest {
+  int64 numero_tel = 1;
+}
+
+message TransactionEvent {
+  string type = 1; // VIREMENT, PAIEMENT, DEPOT
+  double montant = 2;
+  string description = 3;
+  string date = 4;
+  double nouveau_solde = 5;
+}

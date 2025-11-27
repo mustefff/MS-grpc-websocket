@@ -1,0 +1,41 @@
+# Fichiers système
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Scripts et fichiers temporaires
+download_windows11.sh
+setup_utm_windows.sh
+windows11_info.html
+INSTRUCTIONS.md
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Maven
+**/target/
+**/pom.xml.tag
+**/pom.xml.releaseBackup
+**/pom.xml.versionsBackup
+
+# Logs
+*.log
+
+# Documentation locale (on garde juste les README des projets)
+**/QUICKSTART.md
+**/ALTERNATIVE_GRPCURL.md
+**/SOLUTION_POSTMAN.md
+**/GESTION_ERREURS.md
+
+# Python
+**/__pycache__/
+**/*.pyc
+**/.venv/
+**/venv/
+
+# Scripts de test
+**/TEST_GRPCURL.sh
+**/client_python_example.py

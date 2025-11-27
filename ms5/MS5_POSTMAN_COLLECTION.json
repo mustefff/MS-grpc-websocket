@@ -1,0 +1,157 @@
+{
+  "info": {
+    "name": "MS5 - Banque WebSocket",
+    "description": "Collection pour tester le service bancaire avec WebSocket",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Page d'accueil",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/banque/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "banque", ""]
+        }
+      }
+    },
+    {
+      "name": "2. Ajouter Client 1 (Amadou)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numeroTel\": 771234567,\n  \"nom\": \"Diop\",\n  \"prenom\": \"Amadou\",\n  \"solde\": 50000\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/banque/clients",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "banque", "clients"]
+        }
+      }
+    },
+    {
+      "name": "3. Ajouter Client 2 (Fatou)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numeroTel\": 779876543,\n  \"nom\": \"Fall\",\n  \"prenom\": \"Fatou\",\n  \"solde\": 30000\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/banque/clients",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "banque", "clients"]
+        }
+      }
+    },
+    {
+      "name": "4. Consulter un client",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/banque/clients/771234567",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "banque", "clients", "771234567"]
+        }
+      }
+    },
+    {
+      "name": "5. Consulter tous les clients",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/banque/clients",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "banque", "clients"]
+        }
+      }
+    },
+    {
+      "name": "6. Consulter le solde",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/banque/solde/771234567",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "banque", "solde", "771234567"]
+        }
+      }
+    },
+    {
+      "name": "7. Effectuer un virement",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numeroEmetteur\": 771234567,\n  \"numeroDestinataire\": 779876543,\n  \"montant\": 10000,\n  \"description\": \"Virement test\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/banque/virement",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "banque", "virement"]
+        }
+      }
+    },
+    {
+      "name": "8. Effectuer un paiement",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numeroEmetteur\": 771234567,\n  \"montant\": 5000,\n  \"description\": \"Paiement facture\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/banque/paiement",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "banque", "paiement"]
+        }
+      }
+    }
+  ]
+}
